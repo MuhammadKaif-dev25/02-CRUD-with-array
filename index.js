@@ -57,5 +57,5 @@ app.put("/products/:id",(req,res)=>{
 })
 
 app.listen(5050, () => {
-  console.log("Server running on http://localhost:3000");
+  console.log("Server running on http://localhost:5050");
 });
