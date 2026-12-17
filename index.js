@@ -1,8 +1,26 @@
 import express from "express";
+import mongoose from "mongoose";
+import dotenv from "dotenv"
 
+dotenv.config();
 const app = express();
-
 app.use(express.json());
+
+import dns from "node:dns/promises"
+import { error } from "node:console";
+import { connect } from "node:http2";
+dns.setServers(["1.1.1.1","8.8.8.8"])
+
+async function ConnectDB() {
+  try{
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log("MongoDB connected")
+  } catch (error) {
+    console.log("MongoDB connection error:", error)
+  }
+}
+
+ConnectDB();
 
 let products = [
   {
